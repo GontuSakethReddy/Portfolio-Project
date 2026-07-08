@@ -20,3 +20,9 @@ Feature: Product Page
     And search for "Top" is search box
     And click "View Product" on any product
     Then product details are visible.
+
+  Scenario: TC_PROD_04	Add product to cart from listing
+
+    And click add to cart on any product
+    And click on Continue Shopping
+    Then same product is added to the cart.

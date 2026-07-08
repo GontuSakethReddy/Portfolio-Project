@@ -1,13 +1,14 @@
 package pages;
 
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.devtools.v141.page.Page;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
+import java.time.Duration;
 import java.util.List;
 
 public class ProductPage {
@@ -33,6 +34,25 @@ public class ProductPage {
 
     @FindBy(xpath = "//div[@class='product-information']")
     WebElement productDetails;
+
+    @FindBy(xpath = "(//div[@class = 'productinfo text-center'])[1]/h2")
+    WebElement productCost;
+
+    @FindBy(xpath = "(//div[@class = 'productinfo text-center'])[1]/p")
+    WebElement productName;
+
+
+    @FindBy(xpath = "//a[@data-product-id='1']")
+    WebElement addToCartBtn;
+
+    @FindBy(xpath = "//a[@href='/view_cart\']")
+    WebElement viewCartBtn;
+
+    @FindBy(xpath = "//button[@class='btn btn-success close-modal btn-block']")
+    WebElement continueShoppingBtn;
+
+    @FindBy(xpath = "//table[@id='cart_info_table']//td[@class='cart_description']/h4/a")
+    WebElement productNameInCart;
 
     public ProductPage(WebDriver driver) {
         this.driver = driver;
@@ -87,6 +107,27 @@ public class ProductPage {
     public boolean productDetailsVisible()
     {
         return productDetails.isDisplayed();
+    }
+
+    public void clickAddToCart()
+    {
+//        String name = productName.getText();
+//        String cost = productCost.getText();
+        addToCartBtn.click();
+    }
+
+    public void clickContinueShopping()
+    {
+        WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(3));
+        wait.until(ExpectedConditions.elementToBeClickable(continueShoppingBtn)).click();
+    }
+
+    public void checkSameProductAddedToCart()
+    {
+        String name = productName.getText();
+        viewCartBtn.click();
+        String nameInCart = productNameInCart.getText();
+        Assert.assertEquals(nameInCart, name,"same product is not reflected to the cart");
     }
 
 

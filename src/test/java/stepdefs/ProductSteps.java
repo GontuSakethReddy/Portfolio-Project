@@ -54,6 +54,24 @@ public class ProductSteps {
         Assert.assertTrue(pp.productDetailsVisible(),"Product details not visisble");
     }
 
+    @When("click add to cart on any product")
+    public void click_add_to_cart_on_any_product_and_store_the_details() {
+        pp.clickAddToCart();
+    }
+
+    @When("click on Continue Shopping")
+    public void click_on_Continue_Shopping() {
+        pp.clickContinueShopping();
+    }
+
+    @Then("same product is added to the cart.")
+    public void same_product_is_added_to_the_cart() {
+        pp.checkSameProductAddedToCart();
+    }
+
+
+
+
 
 
 }
