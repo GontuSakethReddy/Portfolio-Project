@@ -1,6 +1,7 @@
 package stepdefs;
 
 import io.cucumber.java.en.*;
+import org.testng.Assert;
 import pages.CartPage;
 import pages.HomePage;
 import pages.ProductPage;
@@ -34,6 +35,7 @@ public class CartSteps {
     }
 
     @When("navigates to view cart")
+    @When("the user navigates to cart")
     public void navigates_to_view_cart() {
         cp.viewCart();
     }
@@ -41,6 +43,18 @@ public class CartSteps {
     @Then("Cart shows product with quantity {string}. Price and total correct")
     public void cart_shows_product_with_quantity_price_and_total_correct(String string) {
         cp.checkQuantity(string);
+    }
+
+
+    @When("Click X button on a product row")
+    public void click_x_button_on_a_product_row() {
+        cp.removeProductFromCart();
+    }
+
+    @Then("Product removed. Cart updates. Empty cart message if last item.")
+    public void product_removed_cart_updates_empty_cart_message_if_last_item() {
+        cp.checkCart();
+
     }
 
 

@@ -1,5 +1,6 @@
 package pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -53,6 +54,9 @@ public class ProductPage {
 
     @FindBy(xpath = "//table[@id='cart_info_table']//td[@class='cart_description']/h4/a")
     WebElement productNameInCart;
+
+    @FindBy ( xpath = "//tbody//tr")
+    List<WebElement> productsInCart;
 
     public ProductPage(WebDriver driver) {
         this.driver = driver;
@@ -128,6 +132,9 @@ public class ProductPage {
         viewCartBtn.click();
         String nameInCart = productNameInCart.getText();
         Assert.assertEquals(nameInCart, name,"same product is not reflected to the cart");
+
+        productsInCart.get(0).findElement(By.xpath(".//a[@class='cart_quantity_delete']")).click();
+
     }
 
 

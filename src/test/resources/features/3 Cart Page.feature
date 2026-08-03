@@ -11,4 +11,10 @@ Feature: Cart & Checkout
     And navigates to view cart
     Then Cart shows product with quantity "2". Price and total correct
 
+  Scenario: TC_CART_02	Remove product from cart
+    When the user navigates to cart
+    And  Click X button on a product row
+    Then Product removed. Cart updates. Empty cart message if last item.
+
+
 
