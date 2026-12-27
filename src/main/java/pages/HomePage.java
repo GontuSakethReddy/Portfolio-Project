@@ -13,6 +13,12 @@ import java.time.Duration;
 public class HomePage {
     WebDriver driver;
 
+    public HomePage(WebDriver driver)
+    {
+        this.driver = driver;
+        PageFactory.initElements(driver, this);
+    }
+
     @FindBy(xpath = "//ul[@class='nav navbar-nav']//li[4]")
     WebElement loginBtn;
 
@@ -25,10 +31,7 @@ public class HomePage {
     @FindBy(xpath = "//ul[@class='nav navbar-nav']//li[10]")
     WebElement afterLogin;
 
-    public HomePage(WebDriver driver) {
-        this.driver = driver;
-        PageFactory.initElements(driver, this);
-    }
+
 
     public void loginPage()
     {
